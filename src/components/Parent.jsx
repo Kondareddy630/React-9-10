@@ -1,15 +1,18 @@
 import React from 'react'
 import Child from './Child'
 
-function Parent({data}) {
 
-  
+
+
+
+function Parent() {
+
 
   return (
     <div>Parent
 
 
-        <Child data1={data}></Child>
+      <Child></Child>
     </div>
   )
 }

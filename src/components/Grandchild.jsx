@@ -1,15 +1,16 @@
-import React from 'react'
+import React, { useContext } from 'react'
+import { mycontext } from '../App'
 
-function Grandchild({data2}) {
+function Grandchild() {
 
+  let emp=useContext(mycontext);
 
+  
   return (
     <div>Grandchild
-        <div>
-            {
-                data2.map((s)=><p>{s.sid},{s.name},{s.course},{s.fees}</p>)
-            }
-        </div>
+
+      <p>{emp.empno},{emp.name},{emp.job}</p>
+
 
     </div>
   )

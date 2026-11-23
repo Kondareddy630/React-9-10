@@ -1,17 +1,17 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import Grandchild from './Grandchild'
+import { mycontext } from '../App'
 
-function Child({data1}) {
+function Child() {
 
-    console.log(data1)
-
-
+  let emp=useContext(mycontext);
 
   return (
     <div>Child
 
+      <p>{emp.empno},{emp.name},{emp.job}</p>
 
-        <Grandchild data2={data1}></Grandchild>
+      <Grandchild></Grandchild>
     </div>
   )
 }
