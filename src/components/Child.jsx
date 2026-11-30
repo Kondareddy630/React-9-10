@@ -1,6 +1,6 @@
 import React, { useContext } from 'react'
 import Grandchild from './Grandchild'
-import { mycontext } from '../App'
+// import { mycontext } from '../App'
 
 function Child() {
 
@@ -11,7 +11,7 @@ function Child() {
 
       <p>{emp.empno},{emp.name},{emp.job}</p>
 
-      <Grandchild></Grandchild>
+      {/* <Grandchild></Grandchild> */}
     </div>
   )
 }
