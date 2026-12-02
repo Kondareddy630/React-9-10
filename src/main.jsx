@@ -7,13 +7,14 @@ import "../node_modules/bootstrap/dist/js/bootstrap.bundle.js"
 import Twoway from './components/Twoway.jsx'
 import Myforms from './components/Myforms.jsx'
 import Register from './components/Register.jsx'
+import Register1 from './components/Register1.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-    <Register></Register>
+    <Register1></Register1>
   
  
 )
