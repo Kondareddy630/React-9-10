@@ -8,13 +8,14 @@ import Twoway from './components/Twoway.jsx'
 import Myforms from './components/Myforms.jsx'
 import Register from './components/Register.jsx'
 import Register1 from './components/Register1.jsx'
+import Myformik from './components/Myformik.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-    <Register1></Register1>
+    <Myformik></Myformik>
   
  
 )

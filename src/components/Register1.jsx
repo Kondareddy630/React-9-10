@@ -13,28 +13,7 @@ function Register1() {
     });
 
 
-    // function handleData(e) {
-
-    //     const { name, value, type, checked } = e.target;
-
-    //     if (type === "checkbox") {
-
-    //         setUser({
-    //             ...user,
-    //             course: checked
-    //                 ? [...user.course, value]
-    //                 : user.course.filter(item => item !== value)
-    //         });
-
-    //     }
-    //     else {
-    //         setUser({
-    //             ...user,
-    //             [name]: value
-    //         });
-    //     }
-    // }
-
+   
 
     function handleData(e)
     {
