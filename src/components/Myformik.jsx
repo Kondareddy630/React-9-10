@@ -2,6 +2,72 @@ import React from 'react'
 
 import { useFormik } from 'formik'
 
+
+function validateForm(values){
+
+    const errors={};
+    //username
+    if(!values.username){
+
+        errors.username="Username is required!!"
+    }
+    else if(values.username.length<5)
+    {
+        errors.username="Min Five Characters required"
+    }
+    //password
+
+    if(!values.password)
+    {
+        errors.password="Password is required!!"
+    }
+    else if(!(values.password.length>=5 &&  values.password.length<=12))
+    {
+        errors.password="Password length should be 5-12 characters!!"
+    }
+
+    //email
+
+
+    if(!values.email)
+    {
+        errors.email="Email is required !!"
+    }
+    else if(values.email.indexOf("@")==-1)
+    {
+        errors.email="Invalid email address!!!"
+    }
+
+//gender
+
+if(values.gender=="")
+{
+    errors.gender="Please select gender!!"
+}
+
+//course
+
+if(values.course.length==0)
+{
+    errors.course="Choose Any One Course ..."
+}
+
+
+if(!values.city)
+{
+    errors.city="Please select city"
+}
+
+
+    return errors;
+
+}
+
+//city
+
+
+
+
 function Myformik() {
 
 
@@ -17,8 +83,11 @@ function Myformik() {
             city:""
 
         },
-        onSubmit:(userdata)=>{
 
+       validate:validateForm,
+
+
+        onSubmit:(userdata)=>{
             console.log(userdata);
 
         }
@@ -45,12 +114,25 @@ function Myformik() {
                 <input type='text' placeholder='Username' name="username"  className='form-control' value={myformik.values.username} onChange={myformik.handleChange}/>
             </div>
 
+            <div>
+                <span className='text-danger'>{myformik.errors.username}</span>
+            </div>
+
             <div className='mt-2'>
                 <input type='password' placeholder='Password' name="password"  className='form-control' value={myformik.values.password} onChange={myformik.handleChange}/>
             </div>
 
+             <div>
+                <span className='text-danger'>{myformik.errors.password}</span>
+            </div>
+
             <div className='mt-2'>
                 <input type='email' placeholder='email' name="email"  className='form-control' value={myformik.values.email} onChange={myformik.handleChange}/>
+            </div>
+
+
+            <div>
+                <span className='text-danger'>{myformik.errors.email}</span>
             </div>
 
             <div>
@@ -62,6 +144,10 @@ function Myformik() {
                         </div>
                     )
                 }
+            </div>
+
+              <div>
+                <span className='text-danger'>{myformik.errors.gender}</span>
             </div>
 
 
@@ -78,12 +164,21 @@ function Myformik() {
             </div>
 
 
+             <div>
+                <span className='text-danger'>{myformik.errors.course}</span>
+            </div>
+
+
             <div className='mt-2'>
                 <select className='form-select' name="city" value={myformik.values.city} onChange={myformik.handleChange}>
                     <option>Hyd</option>
                     <option>Pune</option>
                     <option>Delhi</option>
                 </select>
+            </div>
+
+            <div>
+              <span className='text-danger'>{myformik.errors.city}</span>
             </div>
 
             <div className='mt-2'>
