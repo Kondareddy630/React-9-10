@@ -9,13 +9,14 @@ import Myforms from './components/Myforms.jsx'
 import Register from './components/Register.jsx'
 import Register1 from './components/Register1.jsx'
 import Myformik from './components/Myformik.jsx'
+import FormwithYup from './components/FormwithYup.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-    <Myformik></Myformik>
+    <FormwithYup></FormwithYup>
   
  
 )
