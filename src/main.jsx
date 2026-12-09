@@ -13,13 +13,14 @@ import FormwithYup from './components/FormwithYup.jsx'
 import Api from './components/Api.jsx'
 import Api2 from './components/Api2.jsx'
 import Api3 from './components/Api3.jsx'
+import Project from './components/Project.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-<Api3></Api3>
+<Project></Project>
   
  
 )
