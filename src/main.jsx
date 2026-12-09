@@ -10,13 +10,16 @@ import Register from './components/Register.jsx'
 import Register1 from './components/Register1.jsx'
 import Myformik from './components/Myformik.jsx'
 import FormwithYup from './components/FormwithYup.jsx'
+import Api from './components/Api.jsx'
+import Api2 from './components/Api2.jsx'
+import Api3 from './components/Api3.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-    <FormwithYup></FormwithYup>
+<Api3></Api3>
   
  
 )
