@@ -4,6 +4,11 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react'
 function Project() {
 
 const[categories,setCategories]=useState([]);
+const[products,setProducts]=useState([]);
+const[category,setCategory]=useState("");
+const[cart,setCart]=useState([]);
+const[cartcount,setCartCount]=useState(0);
+
 
 
 function loadcategories()
@@ -13,11 +18,40 @@ function loadcategories()
     .catch((error)=>console.log(error));
 }
 
+function displayproducts(url){
 
+    axios.get(url)
+    .then((res)=>setProducts(res.data))
+    .catch((error)=>console.log(error));
+
+}
+
+
+function changeCategory(e)
+{
+
+    if(e.target.value==="All")
+    {
+
+        displayproducts("https://fakestoreapi.com/products");
+
+    }else{
+        displayproducts(`https://fakestoreapi.com/products/category/${e.target.value}`);
+    }
+
+}
+
+function addProduct(p)
+{
+    setCart(p);
+    setCartCount(cart.length);
+
+}
 
 useEffect(()=>{
 
 loadcategories();
+displayproducts("https://fakestoreapi.com/products");
 
 },[]);
 
@@ -42,19 +76,20 @@ loadcategories();
         </div>
 
         <div>
-            <button className='btn btn-warning'>CartCount</button>
+            <button className='btn btn-warning'>CartCount-{cartcount}</button>
         </div>
 
     </header>
 
-<main className='container-fluid mt-2'>
+<main className='container mt-2'>
 
+   
     <div className='row'>
 
-        <div className='col-2'>
+        <div className='col-3'>
             <span className='fw-semibold fs-4'>Select a Category</span>
             <div className='mt-2'>
-                <select className='form-select'>
+                <select className='form-select' onChange={changeCategory}>
                     {
                         categories.map((cat)=><option className='text-capitalize'>{cat}</option>)
                     }
@@ -62,7 +97,32 @@ loadcategories();
             </div>
         </div>
 
-         <div className='col-10'>
+         <div className='col-9'>
+
+            <div className='row'>
+                {
+                    products.map((p)=>
+                        <div className='col-3'>
+
+                            <div className='card shadow mt-2'>
+                                <img src={p.image} className='img-fluid' style={{height:"200px"}}/>
+                                <div className='card-header'>
+                                    <h6 className='text-capitalize'>{p.category}</h6>
+                                </div>
+
+                                <div className='card-footer'>
+                                    <button className='btn btn-success w-100' onClick={()=>addProduct(p)}>Add To Cart</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    )
+                }
+
+            </div>
+
+      
+
         </div>
 
 
