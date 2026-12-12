@@ -62,6 +62,7 @@ function deleteProduct(pid){
 
     let filteredProdcts=cart.filter((p)=>p.id!==pid);
     setCart(filteredProdcts);
+    setCartCount((cartcount)=>cartcount-1);
 
 }
 
@@ -168,11 +169,12 @@ function deleteProduct(pid){
 
                 </div>
 
+
             </header>
 
             {/* Main Content */}
 
-            <main className='container mt-3'>
+            <main className='container-fluid mt-3'>
 
                 <div className='row'>
 

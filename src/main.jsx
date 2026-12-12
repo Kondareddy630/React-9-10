@@ -14,13 +14,15 @@ import Api from './components/Api.jsx'
 import Api2 from './components/Api2.jsx'
 import Api3 from './components/Api3.jsx'
 import Project from './components/Project.jsx'
+import Eventbind from './components/Eventbind.jsx'
+import Eventobject from './components/Eventobject.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-<Project></Project>
+<Eventobject></Eventobject>
   
  
 )
