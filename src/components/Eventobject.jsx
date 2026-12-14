@@ -19,6 +19,7 @@ console.log(event.shiftKey);
 console.log(event.altKey);
 console.log(event.ctrlKey);
 console.log(event.preventDefault());
+console.log(event.stopPropagation())
 
         
 }

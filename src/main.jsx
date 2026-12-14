@@ -16,13 +16,15 @@ import Api3 from './components/Api3.jsx'
 import Project from './components/Project.jsx'
 import Eventbind from './components/Eventbind.jsx'
 import Eventobject from './components/Eventobject.jsx'
+import Buttonevents from './components/Buttonevents.jsx'
 
 
 
 createRoot(document.getElementById('root')).render(
   
 
-<Eventobject></Eventobject>
+    <Buttonevents></Buttonevents>
+
   
  
 )
