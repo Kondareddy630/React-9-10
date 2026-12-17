@@ -1,13 +1,38 @@
 import React from 'react'
+import { Link, Outlet } from 'react-router-dom'
+
 
 function Course() {
 
 
   return (
     <div>
-        <h2>Course Page</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Ut labore veritatis sapiente dignissimos quaerat qui, harum aperiam inventore quis nesciunt mollitia amet delectus pariatur perspiciatis dicta libero sunt expedita doloribus et quos fugit. Earum veritatis iusto rem, beatae ipsum culpa.</p>
-        <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Veniam accusantium provident nostrum voluptatem molestias rerum nulla quisquam fugiat similique id, ea quis officia unde maiores ullam. Saepe cumque placeat similique.</p>
+
+
+  
+        
+
+        <div className='row'>
+
+          <div className='col-2'>
+            <Link to="java" className='btn btn-danger mt-1'>Java Full Stack</Link>
+            <Link to="python" className='btn btn-success mt-1'>Python Full Stack</Link>
+            <Link to="react" className='btn btn-primary mt-1'>React Full Stack</Link>
+          </div>
+
+          <div className='col-10'>
+
+                <Outlet></Outlet>
+
+            
+
+          </div>
+
+
+          
+        </div>
+
+
     </div>
   )
 }
