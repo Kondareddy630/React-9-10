@@ -1,4 +1,4 @@
-import { BrowserRouter,Routes,Route,Link } from "react-router-dom"
+import { BrowserRouter,Routes,Route,Link,NavLink } from "react-router-dom"
 import Home from "./components/Routing/Home"
 import About from "./components/Routing/About"
 import Course from "./components/Routing/Course"
@@ -22,8 +22,24 @@ function App() {
 
 <nav className="bg-danger text-white p-4 ">
 
-  <Link to="/" className="text-white text-decoration-none mx-2">Home</Link>
-  <Link to="/about" className="text-white text-decoration-none mx-2">About</Link>
+  <NavLink to="/" className=" text-decoration-none mx-2" style={({isActive})=>({
+    color:isActive?"gold":"white",
+    border:isActive?"1px solid white":"none",
+    borderRadius:isActive?"5px":"none",
+    padding:isActive?"10px":"0px"
+
+  })}>Home</NavLink>
+
+
+  <NavLink to="/about" className=" text-decoration-none mx-2"  style={({isActive})=>({
+
+    color:isActive?"gold":"white",
+    border:isActive?"1px solid white":"none",
+    borderRadius:isActive?"5px":"none",
+    padding:isActive?"10px":"0px"
+
+  })}>About</NavLink>
+
   <Link to="/course" className="text-white text-decoration-none mx-2">Course</Link>
   <Link to="/contact" className="text-white text-decoration-none mx-2">Contact</Link>
 

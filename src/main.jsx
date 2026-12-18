@@ -23,8 +23,7 @@ import Login from './components/Login.jsx'
 
 
 createRoot(document.getElementById('root')).render(
-  
-<App></App>
+  <App></App>
 
   
  
